@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate Food | NSS Food Rescue</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">🍽️</span>
+                <span class="logo-text">NSS <span class="accent">FoodRescue</span></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="donate.html" class="active-link">Donate Food</a></li>
+                <li><a href="listings.html">Available Food</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+            <div class="nav-actions" id="navActions">
+                <a href="login.html" class="btn btn-outline" id="loginBtn">Login</a>
+                <a href="login.html#register" class="btn btn-primary" id="registerBtn">Join Us</a>
+                <div class="user-badge" id="userBadge" style="display:none;">
+                    <span class="user-avatar" id="userAvatar">U</span>
+                    <span class="user-name" id="userName"></span>
+                    <button class="btn btn-sm btn-outline" onclick="logoutUser()">Logout</button>
+                </div>
+            </div>
+            <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <div class="container">
+            <span class="section-badge">Make a Difference</span>
+            <h1 class="section-title">Donate <span class="gradient-text">Food</span></h1>
+            <p class="section-desc">Have surplus food? List it here and help feed someone in need.</p>
+        </div>
+    </section>
+
+    <!-- DONATE FORM -->
+    <section class="section">
+        <div class="container">
+            <div class="donate-form-wrapper">
+                <form class="donate-form glass-card" id="donateForm" onsubmit="handleDonateFood(event)">
+                    <div class="form-notice" id="donateNotice" style="display:none;">
+                        <span>⚠️</span> Please <a href="login.html">login</a> first to donate food.
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="foodName">🍛 Food Name</label>
+                            <input type="text" id="foodName" placeholder="e.g., Rice, Dal, Chapati" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="foodType">🥬 Food Type</label>
+                            <select id="foodType" required>
+                                <option value="">Select type</option>
+                                <option value="Vegetarian">🟢 Vegetarian</option>
+                                <option value="Non-Vegetarian">🔴 Non-Vegetarian</option>
+                                <option value="Vegan">🟡 Vegan</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="foodQuantity">📊 Quantity (servings)</label>
+                            <input type="number" id="foodQuantity" placeholder="e.g., 50" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="expiryTime">⏰ Best Before</label>
+                            <input type="datetime-local" id="expiryTime" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="pickupAddress">📍 Pickup Address</label>
+                            <input type="text" id="pickupAddress" placeholder="Full address for food pickup" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="foodDescription">📝 Additional Notes</label>
+                            <textarea id="foodDescription" rows="3"
+                                placeholder="Any special instructions, allergens, packaging details..."></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg btn-full">
+                        <span>🍽️</span> List Food for Donation
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 NSS Food Rescue Platform. Made with ❤️ by NSS Volunteers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            seedSampleData();
+            initNavbar();
+            const user = getCurrentUser();
+            const notice = document.getElementById('donateNotice');
+            if (!user) {
+                notice.style.display = 'flex';
+            } else if (user.role !== 'donor') {
+                notice.innerHTML = '<span>ℹ️</span> You are logged in as a <strong>Receiver</strong>. Switch to a Donor account to donate food.';
+                notice.style.display = 'flex';
+            }
+        });
+
+        function handleDonateFood(e) {
+            e.preventDefault();
+            const user = getCurrentUser();
+            if (!user) {
+                showToast('Please login first to donate food.', 'error');
+                setTimeout(() => window.location.href = 'login.html', 1500);
+                return;
+            }
+            if (user.role !== 'donor') {
+                showToast('Only donors can list food.', 'error');
+                return;
+            }
+
+            const donation = {
+                id: Date.now().toString(),
+                foodName: document.getElementById('foodName').value.trim(),
+                foodType: document.getElementById('foodType').value,
+                quantity: parseInt(document.getElementById('foodQuantity').value),
+                expiryTime: document.getElementById('expiryTime').value,
+                pickupAddress: document.getElementById('pickupAddress').value.trim(),
+                description: document.getElementById('foodDescription').value.trim(),
+                donorId: user.id,
+                donorName: user.name,
+                donorPhone: user.phone,
+                status: 'available',
+                claimedBy: null, claimedByName: null, claimedByPhone: null,
+                createdAt: new Date().toISOString()
+            };
+
+            const donations = getDonations();
+            donations.unshift(donation);
+            saveDonations(donations);
+
+            e.target.reset();
+            showToast('Food listed successfully! 🎉', 'success');
+            setTimeout(() => window.location.href = 'listings.html', 1500);
+        }
+    </script>
+</body>
+
+</html>

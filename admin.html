@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | NSS Food Rescue</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ADMIN LOGIN (shown when not logged in as admin) -->
+    <div class="admin-login-page" id="adminLoginPage">
+        <!-- Particles -->
+        <div class="particles" id="particles"></div>
+        <div class="floating-icons">
+            <span class="float-icon" style="top:8%; left:6%; animation-delay:0s;">🛡️</span>
+            <span class="float-icon" style="top:25%; right:10%; animation-delay:1.2s;">⚙️</span>
+            <span class="float-icon" style="top:55%; left:4%; animation-delay:2.8s;">📊</span>
+            <span class="float-icon" style="bottom:20%; right:6%; animation-delay:0.5s;">🔐</span>
+            <span class="float-icon" style="top:70%; right:20%; animation-delay:3.5s;">👑</span>
+            <span class="float-icon" style="bottom:35%; left:12%; animation-delay:1.8s;">🍽️</span>
+        </div>
+
+        <a href="index.html" class="auth-back-link"><span>←</span> Back to Home</a>
+
+        <div class="auth-container">
+            <div class="auth-card glass-card" id="adminAuthCard">
+                <div class="auth-logo">
+                    <span class="logo-icon" style="font-size:2.5rem;">🛡️</span>
+                    <span class="logo-text">Admin <span class="accent">Panel</span></span>
+                </div>
+
+                <form class="auth-form" id="adminLoginForm" onsubmit="handleAdminLogin(event)" style="width:100%;">
+                    <div class="auth-welcome">
+                        <h2>Admin Access 🔐</h2>
+                        <p>Enter admin credentials to continue</p>
+                    </div>
+                    <div class="form-group auth-input-group">
+                        <div class="input-icon">👤</div>
+                        <input type="text" id="adminUser" placeholder="Admin Username" required>
+                        <div class="input-glow"></div>
+                    </div>
+                    <div class="form-group auth-input-group">
+                        <div class="input-icon">🔒</div>
+                        <input type="password" id="adminPass" placeholder="Admin Password" required>
+                        <div class="input-glow"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full btn-auth">
+                        <span class="btn-text">🛡️ Login as Admin</span>
+                    </button>
+                    <p class="auth-switch" style="margin-top:20px;">
+                        <a href="login.html">← Back to User Login</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Overlay -->
+    <div class="auth-success-overlay" id="successOverlay">
+        <div class="success-content">
+            <div class="success-checkmark">
+                <div class="check-icon">
+                    <span class="icon-line line-tip"></span>
+                    <span class="icon-line line-long"></span>
+                    <div class="icon-circle"></div>
+                </div>
+            </div>
+            <h2 id="successMessage">Admin Login Successful!</h2>
+            <p>Loading dashboard...</p>
+        </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD (shown after login) -->
+    <div class="admin-dashboard" id="adminDashboard" style="display:none;">
+        <!-- Admin Navbar -->
+        <nav class="navbar scrolled">
+            <div class="nav-container">
+                <a href="index.html" class="nav-logo">
+                    <span class="logo-icon">🛡️</span>
+                    <span class="logo-text">Admin <span class="accent">Panel</span></span>
+                </a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="listings.html">Listings</a></li>
+                    <li><a href="dashboard.html">User Dashboard</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <div class="user-badge" style="display:flex;">
+                        <span class="user-avatar" style="background:linear-gradient(135deg,#f59e0b,#d97706);">A</span>
+                        <span class="user-name">Admin</span>
+                        <button class="btn btn-sm btn-outline" onclick="logoutAdmin()">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Admin Header -->
+        <section class="page-header">
+            <div class="container">
+                <span class="section-badge"
+                    style="background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.2); color: #f59e0b;">🛡️
+                    Admin Panel</span>
+                <h1 class="section-title">Platform <span class="gradient-text">Management</span></h1>
+                <p class="section-desc">Manage all users, donations, and platform activity.</p>
+            </div>
+        </section>
+
+        <!-- Admin Stats -->
+        <section class="section" style="padding-top:40px;">
+            <div class="container">
+                <div class="admin-stats-grid">
+                    <div class="admin-stat-card glass-card">
+                        <div class="admin-stat-icon" style="background: rgba(59,130,246,0.15); color: #60a5fa;">👥</div>
+                        <div class="admin-stat-info">
+                            <div class="admin-stat-number" id="adminTotalUsers">0</div>
+                            <div class="admin-stat-label">Total Users</div>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card glass-card">
+                        <div class="admin-stat-icon" style="background: rgba(34,197,94,0.15); color: #4ade80;">📦</div>
+                        <div class="admin-stat-info">
+                            <div class="admin-stat-number" id="adminTotalDonations">0</div>
+                            <div class="admin-stat-label">Total Donations</div>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card glass-card">
+                        <div class="admin-stat-icon" style="background: rgba(168,85,247,0.15); color: #c084fc;">✅</div>
+                        <div class="admin-stat-info">
+                            <div class="admin-stat-number" id="adminTotalClaimed">0</div>
+                            <div class="admin-stat-label">Claimed</div>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card glass-card">
+                        <div class="admin-stat-icon" style="background: rgba(245,158,11,0.15); color: #fbbf24;">🚚</div>
+                        <div class="admin-stat-info">
+                            <div class="admin-stat-number" id="adminTotalDelivered">0</div>
+                            <div class="admin-stat-label">Delivered</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs for Users / Donations -->
+                <div class="admin-content-tabs">
+                    <button class="admin-tab active" onclick="showAdminTab('users', this)">👥 All Users</button>
+                    <button class="admin-tab" onclick="showAdminTab('donations', this)">📦 All Donations</button>
+                </div>
+
+                <!-- Users Table -->
+                <div class="admin-panel-section glass-card" id="adminUsersSection">
+                    <div class="admin-panel-header">
+                        <h3>👥 Registered Users</h3>
+                        <span class="admin-count" id="usersCount">0 users</span>
+                    </div>
+                    <div class="dash-table-container">
+                        <table class="dash-table" id="adminUsersTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Phone</th>
+                                    <th>Role</th>
+                                    <th>Address</th>
+                                    <th>Joined</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminUsersBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Donations Table -->
+                <div class="admin-panel-section glass-card" id="adminDonationsSection" style="display:none;">
+                    <div class="admin-panel-header">
+                        <h3>📦 All Donations</h3>
+                        <span class="admin-count" id="donationsCount">0 donations</span>
+                    </div>
+                    <div class="dash-table-container">
+                        <table class="dash-table" id="adminDonationsTable">
+                            <thead>
+                                <tr>
+                                    <th>Food</th>
+                                    <th>Type</th>
+                                    <th>Qty</th>
+                                    <th>Donor</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminDonationsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-bottom">
+                    <p>&copy; 2026 NSS Food Rescue — Admin Panel</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="app.js"></script>
+    <script>
+        const ADMIN_CREDENTIALS = { username: 'admin', password: 'admin123' };
+
+        // Particle animation
+        function createParticles() {
+            const container = document.getElementById('particles');
+            if (!container) return;
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.width = particle.style.height = Math.random() * 6 + 2 + 'px';
+                particle.style.animationDuration = Math.random() * 8 + 4 + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particle.style.opacity = Math.random() * 0.5 + 0.1;
+                container.appendChild(particle);
+            }
+        }
+
+        function shakeCard() {
+            const card = document.getElementById('adminAuthCard');
+            card.classList.add('shake');
+            setTimeout(() => card.classList.remove('shake'), 600);
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('adminUser').value.trim();
+            const pass = document.getElementById('adminPass').value;
+
+            if (user === ADMIN_CREDENTIALS.username && pass === ADMIN_CREDENTIALS.password) {
+                localStorage.setItem('nss_admin_logged', 'true');
+                const overlay = document.getElementById('successOverlay');
+                overlay.classList.add('active');
+                setTimeout(() => {
+                    showAdminDashboard();
+                }, 1800);
+            } else {
+                showToast('Invalid admin credentials!', 'error');
+                shakeCard();
+            }
+        }
+
+        function logoutAdmin() {
+            localStorage.removeItem('nss_admin_logged');
+            window.location.reload();
+        }
+
+        function showAdminDashboard() {
+            document.getElementById('adminLoginPage').style.display = 'none';
+            document.getElementById('successOverlay').classList.remove('active');
+            document.getElementById('adminDashboard').style.display = 'block';
+            renderAdminData();
+        }
+
+        function renderAdminData() {
+            const users = getUsers();
+            const donations = getDonations();
+
+            // Stats
+            document.getElementById('adminTotalUsers').textContent = users.length;
+            document.getElementById('adminTotalDonations').textContent = donations.length;
+            document.getElementById('adminTotalClaimed').textContent = donations.filter(d => d.status === 'claimed').length;
+            document.getElementById('adminTotalDelivered').textContent = donations.filter(d => d.status === 'delivered').length;
+
+            // Users table
+            document.getElementById('usersCount').textContent = users.length + ' users';
+            document.getElementById('adminUsersBody').innerHTML = users.map(u => {
+                const date = new Date(u.createdAt).toLocaleDateString('en-IN', { dateStyle: 'medium' });
+                const roleBadge = u.role === 'donor'
+                    ? '<span class="role-badge donor">🏨 Donor</span>'
+                    : '<span class="role-badge receiver">🏠 Receiver</span>';
+                return `
+                    <tr>
+                        <td><strong>${escapeHTML(u.name)}</strong></td>
+                        <td>${u.phone}</td>
+                        <td>${roleBadge}</td>
+                        <td style="max-width:200px;">${escapeHTML(u.address)}</td>
+                        <td>${date}</td>
+                        <td><button class="btn btn-sm btn-danger" onclick="deleteUser('${u.id}')">Delete</button></td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Donations table
+            document.getElementById('donationsCount').textContent = donations.length + ' donations';
+            document.getElementById('adminDonationsBody').innerHTML = donations.map(d => {
+                const date = new Date(d.createdAt).toLocaleDateString('en-IN', { dateStyle: 'medium' });
+                return `
+                    <tr>
+                        <td><strong>${escapeHTML(d.foodName)}</strong></td>
+                        <td>${d.foodType}</td>
+                        <td>${d.quantity}</td>
+                        <td>${escapeHTML(d.donorName)}</td>
+                        <td><span class="status-badge ${d.status}">${d.status}</span></td>
+                        <td>${date}</td>
+                        <td><button class="btn btn-sm btn-danger" onclick="deleteDonation('${d.id}')">Delete</button></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function showAdminTab(tab, btnEl) {
+            document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+            document.getElementById('adminUsersSection').style.display = tab === 'users' ? '' : 'none';
+            document.getElementById('adminDonationsSection').style.display = tab === 'donations' ? '' : 'none';
+        }
+
+        function deleteUser(userId) {
+            if (!confirm('Delete this user? This cannot be undone.')) return;
+            const users = getUsers().filter(u => u.id !== userId);
+            saveUsers(users);
+            // Also remove their donations
+            const donations = getDonations().filter(d => d.donorId !== userId);
+            saveDonations(donations);
+            renderAdminData();
+            showToast('User deleted.', 'info');
+        }
+
+        function deleteDonation(donationId) {
+            if (!confirm('Delete this donation?')) return;
+            saveDonations(getDonations().filter(d => d.id !== donationId));
+            renderAdminData();
+            showToast('Donation deleted.', 'info');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            seedSampleData();
+            createParticles();
+
+            // Check if admin is already logged in
+            if (localStorage.getItem('nss_admin_logged') === 'true') {
+                showAdminDashboard();
+            }
+        });
+    </script>
+</body>
+
+</html>

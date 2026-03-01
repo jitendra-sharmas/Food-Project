@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Food | NSS Food Rescue</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">🍽️</span>
+                <span class="logo-text">NSS <span class="accent">FoodRescue</span></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="donate.html">Donate Food</a></li>
+                <li><a href="listings.html" class="active-link">Available Food</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+            <div class="nav-actions" id="navActions">
+                <a href="login.html" class="btn btn-outline" id="loginBtn">Login</a>
+                <a href="login.html#register" class="btn btn-primary" id="registerBtn">Join Us</a>
+                <div class="user-badge" id="userBadge" style="display:none;">
+                    <span class="user-avatar" id="userAvatar">U</span>
+                    <span class="user-name" id="userName"></span>
+                    <button class="btn btn-sm btn-outline" onclick="logoutUser()">Logout</button>
+                </div>
+            </div>
+            <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <div class="container">
+            <span class="section-badge">Available Now</span>
+            <h1 class="section-title">Food <span class="gradient-text">Listings</span></h1>
+            <p class="section-desc">Browse available food donations and claim what your organization needs.</p>
+        </div>
+    </section>
+
+    <!-- LISTINGS -->
+    <section class="section">
+        <div class="container">
+            <div class="listings-filters">
+                <button class="filter-btn active" onclick="filterListings('all', this)">All</button>
+                <button class="filter-btn" onclick="filterListings('Vegetarian', this)">🟢 Veg</button>
+                <button class="filter-btn" onclick="filterListings('Non-Vegetarian', this)">🔴 Non-Veg</button>
+                <button class="filter-btn" onclick="filterListings('Vegan', this)">🟡 Vegan</button>
+            </div>
+            <div class="listings-grid" id="listingsGrid">
+                <div class="empty-state" id="emptyListings">
+                    <div class="empty-icon">🍽️</div>
+                    <h3>No Food Listings Yet</h3>
+                    <p>Be the first to donate!</p>
+                    <a href="donate.html" class="btn btn-primary">Donate Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 NSS Food Rescue Platform. Made with ❤️ by NSS Volunteers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="app.js"></script>
+    <script>
+        let currentFilter = 'all';
+
+        function filterListings(type, btnEl) {
+            currentFilter = type;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            renderListings();
+        }
+
+        function renderListings() {
+            const grid = document.getElementById('listingsGrid');
+            let donations = getDonations();
+            const user = getCurrentUser();
+
+            if (currentFilter !== 'all') {
+                donations = donations.filter(d => d.foodType === currentFilter);
+            }
+
+            const available = donations.filter(d => d.status === 'available');
+
+            if (available.length === 0) {
+                grid.innerHTML = `<div class="empty-state"><div class="empty-icon">🍽️</div><h3>No Food Available</h3><p>Check back later or donate food!</p><a href="donate.html" class="btn btn-primary">Donate Now</a></div>`;
+                return;
+            }
+
+            grid.innerHTML = available.map(d => {
+                const typeClass = d.foodType === 'Vegetarian' ? 'veg' : d.foodType === 'Non-Vegetarian' ? 'non-veg' : 'vegan';
+                const typeIcon = d.foodType === 'Vegetarian' ? '🟢' : d.foodType === 'Non-Vegetarian' ? '🔴' : '🟡';
+                const expiry = new Date(d.expiryTime);
+                const expiryStr = expiry.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+                const isExpired = expiry < new Date();
+                const canClaim = user && user.role === 'receiver' && !isExpired;
+                const isDonor = user && user.id === d.donorId;
+
+                return `
+                    <div class="food-card" data-type="${d.foodType}">
+                        <div class="food-card-header">
+                            <span class="food-card-type ${typeClass}">${typeIcon} ${d.foodType}</span>
+                            <span class="food-card-status available">${isExpired ? '⏰ Expired' : '● Available'}</span>
+                        </div>
+                        <div class="food-card-body">
+                            <div class="food-card-name">${escapeHTML(d.foodName)}</div>
+                            <div class="food-card-meta">
+                                <div class="food-card-meta-item"><span>📊</span> ${d.quantity} servings</div>
+                                <div class="food-card-meta-item"><span>⏰</span> Best before: ${expiryStr}</div>
+                                <div class="food-card-meta-item"><span>📍</span> ${escapeHTML(d.pickupAddress)}</div>
+                            </div>
+                            ${d.description ? `<div class="food-card-desc">"${escapeHTML(d.description)}"</div>` : ''}
+                        </div>
+                        <div class="food-card-donor"><span>👤</span> Donated by <strong>${escapeHTML(d.donorName)}</strong></div>
+                        <div class="food-card-footer">
+                            ${canClaim ? `<button class="btn btn-claim btn-full" onclick="claimFood('${d.id}')"><span>🤝</span> Claim This Food</button>` : ''}
+                            ${isDonor ? `<button class="btn btn-danger btn-sm" onclick="removeDonation('${d.id}')">Remove</button>` : ''}
+                            ${!user ? `<a href="login.html" class="btn btn-outline btn-full">Login to Claim</a>` : ''}
+                            ${user && user.role === 'donor' && !isDonor ? '<span style="color:var(--text-muted); font-size:0.85rem;">Login as receiver to claim</span>' : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function claimFood(donationId) {
+            const user = getCurrentUser();
+            if (!user || user.role !== 'receiver') {
+                showToast('Only receivers can claim food.', 'error');
+                return;
+            }
+            const donations = getDonations();
+            const idx = donations.findIndex(d => d.id === donationId);
+            if (idx === -1) return;
+            if (donations[idx].status !== 'available') {
+                showToast('Already claimed.', 'info');
+                renderListings();
+                return;
+            }
+            donations[idx].status = 'claimed';
+            donations[idx].claimedBy = user.id;
+            donations[idx].claimedByName = user.name;
+            donations[idx].claimedByPhone = user.phone;
+            donations[idx].claimedAt = new Date().toISOString();
+            saveDonations(donations);
+            renderListings();
+            showToast(`Claimed! Contact ${donations[idx].donorName} at ${donations[idx].donorPhone} 📞`, 'success');
+        }
+
+        function removeDonation(donationId) {
+            if (!confirm('Remove this donation?')) return;
+            const donations = getDonations().filter(d => d.id !== donationId);
+            saveDonations(donations);
+            renderListings();
+            showToast('Donation removed.', 'info');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            seedSampleData();
+            initNavbar();
+            renderListings();
+        });
+    </script>
+</body>
+
+</html>

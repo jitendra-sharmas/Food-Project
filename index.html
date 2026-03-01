@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="NSS Food Rescue Platform — Connect surplus food from hostels, hotels & restaurants with orphanages, old-age homes & ashrams. Reduce food wastage, feed the hungry.">
+    <title>NSS Food Rescue | Save Food, Feed Lives</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">🍽️</span>
+                <span class="logo-text">NSS <span class="accent">FoodRescue</span></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active-link">Home</a></li>
+                <li><a href="donate.html">Donate Food</a></li>
+                <li><a href="listings.html">Available Food</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+            <div class="nav-actions" id="navActions">
+                <a href="login.html" class="btn btn-outline" id="loginBtn">Login</a>
+                <a href="login.html#register" class="btn btn-primary" id="registerBtn">Join Us</a>
+                <div class="user-badge" id="userBadge" style="display:none;">
+                    <span class="user-avatar" id="userAvatar">U</span>
+                    <span class="user-name" id="userName"></span>
+                    <button class="btn btn-sm btn-outline" onclick="logoutUser()">Logout</button>
+                </div>
+            </div>
+            <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">🌿 National Service Scheme Initiative</div>
+                <h1 class="hero-title">
+                    Don't Waste Food,<br>
+                    <span class="gradient-text">Rescue It.</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Connect surplus food from hostels, hotels &amp; restaurants with orphanages,
+                    old-age homes &amp; ashrams. Every meal saved is a life touched.
+                </p>
+                <div class="hero-cta">
+                    <a href="donate.html" class="btn btn-primary btn-lg">
+                        <span>🤝</span> Donate Food Now
+                    </a>
+                    <a href="listings.html" class="btn btn-glass btn-lg">
+                        <span>🔍</span> Find Food
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="hero-stat-number" data-target="1250">0</span>
+                        <span class="hero-stat-label">Meals Rescued</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number" data-target="85">0</span>
+                        <span class="hero-stat-label">Active Donors</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number" data-target="42">0</span>
+                        <span class="hero-stat-label">Receiver Centres</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card hero-card-1">
+                    <div class="hero-card-icon">🏨</div>
+                    <div class="hero-card-text">Hotel surplus<br><small>50 meals available</small></div>
+                </div>
+                <div class="hero-card hero-card-2">
+                    <div class="hero-card-icon">🏠</div>
+                    <div class="hero-card-text">Old Age Home<br><small>Claimed 30 meals</small></div>
+                </div>
+                <div class="hero-card hero-card-3">
+                    <div class="hero-card-icon">🎓</div>
+                    <div class="hero-card-text">Hostel Mess<br><small>20 meals ready</small></div>
+                </div>
+                <div class="hero-connector"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="section" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Simple Process</span>
+                <h2 class="section-title">How It <span class="gradient-text">Works</span></h2>
+                <p class="section-desc">Three simple steps to rescue food and feed the hungry</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">📦</div>
+                    <h3>List Surplus Food</h3>
+                    <p>Hotels, hostels, restaurants & canteens list their extra food with details like quantity, type,
+                        and pickup time.</p>
+                </div>
+                <div class="step-connector">
+                    <div class="connector-line"></div>
+                    <div class="connector-arrow">→</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">🔗</div>
+                    <h3>Connect & Claim</h3>
+                    <p>Orphanages, old-age homes & ashrams browse available food and claim what they need.</p>
+                </div>
+                <div class="step-connector">
+                    <div class="connector-line"></div>
+                    <div class="connector-arrow">→</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">🚚</div>
+                    <h3>Pickup & Deliver</h3>
+                    <p>Receivers pick up the food or donors arrange delivery. No food goes to waste!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== IMPACT STATS ===== -->
+    <section class="section impact-section" id="impact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Our Impact</span>
+                <h2 class="section-title">Together, We <span class="gradient-text">Matter</span></h2>
+            </div>
+            <div class="impact-grid">
+                <div class="impact-card glass-card">
+                    <div class="impact-icon">🍽️</div>
+                    <div class="impact-number" data-target="12500">0</div>
+                    <div class="impact-label">Meals Rescued</div>
+                </div>
+                <div class="impact-card glass-card">
+                    <div class="impact-icon">👨‍👩‍👧‍👦</div>
+                    <div class="impact-number" data-target="8400">0</div>
+                    <div class="impact-label">People Fed</div>
+                </div>
+                <div class="impact-card glass-card">
+                    <div class="impact-icon">🏢</div>
+                    <div class="impact-number" data-target="320">0</div>
+                    <div class="impact-label">Partner Organizations</div>
+                </div>
+                <div class="impact-card glass-card">
+                    <div class="impact-icon">🌍</div>
+                    <div class="impact-number" data-target="5600">0</div>
+                    <div class="impact-label">kg CO₂ Saved</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT NSS ===== -->
+    <section class="section section-dark" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <span class="section-badge">About Us</span>
+                    <h2 class="section-title">NSS <span class="gradient-text">Food Rescue</span></h2>
+                    <p>
+                        The <strong>National Service Scheme (NSS)</strong> Food Rescue Platform is a student-driven
+                        initiative
+                        aimed at bridging the gap between food surplus and food scarcity.
+                    </p>
+                    <p>
+                        Every day, hostels, hotels, restaurants and canteens produce surplus food that often goes to
+                        waste.
+                        At the same time, orphanages, old-age homes, and ashrams struggle to provide regular meals.
+                    </p>
+                    <p>
+                        Our platform connects these two worlds — enabling donors to list extra food and receivers to
+                        claim it
+                        in real-time. Together, we can eliminate food wastage and ensure <strong>no one goes
+                            hungry</strong>.
+                    </p>
+                    <div class="about-features">
+                        <div class="about-feature"><span>✅</span> Zero Food Wastage</div>
+                        <div class="about-feature"><span>✅</span> Real-time Connectivity</div>
+                        <div class="about-feature"><span>✅</span> Free to Use</div>
+                        <div class="about-feature"><span>✅</span> Community Driven</div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="about-card glass-card">
+                        <div class="about-card-quote">"No food should go to waste when people are going hungry."</div>
+                        <div class="about-card-author">— NSS Volunteers</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="nav-logo">
+                        <span class="logo-icon">🍽️</span>
+                        <span class="logo-text">NSS <span class="accent">FoodRescue</span></span>
+                    </div>
+                    <p>Connecting surplus food with those who need it. A National Service Scheme initiative to reduce
+                        food wastage.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="donate.html">Donate Food</a>
+                    <a href="listings.html">Available Food</a>
+                    <a href="dashboard.html">Dashboard</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Get Involved</h4>
+                    <a href="login.html#register">Register as Donor</a>
+                    <a href="login.html#register">Register as Receiver</a>
+                    <a href="admin.html">Admin Panel</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <p>📧 nss.foodrescue@college.edu</p>
+                    <p>📞 +91 98765 43210</p>
+                    <p>📍 NSS Cell, College Campus</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 NSS Food Rescue Platform. Made with ❤️ by NSS Volunteers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initNavbar();
+            animateCounters();
+            initScrollReveal();
+        });
+    </script>
+</body>
+
+</html>

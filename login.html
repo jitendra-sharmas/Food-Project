@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Register | NSS Food Rescue</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+
+    <!-- Animated Particle Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Floating Food Icons -->
+    <div class="floating-icons">
+        <span class="float-icon" style="top:10%; left:5%; animation-delay:0s;">🍛</span>
+        <span class="float-icon" style="top:20%; right:8%; animation-delay:1.5s;">🥗</span>
+        <span class="float-icon" style="top:60%; left:3%; animation-delay:3s;">🍲</span>
+        <span class="float-icon" style="bottom:15%; right:5%; animation-delay:0.8s;">🥘</span>
+        <span class="float-icon" style="top:40%; right:12%; animation-delay:2.2s;">🍱</span>
+        <span class="float-icon" style="bottom:30%; left:8%; animation-delay:4s;">🥙</span>
+        <span class="float-icon" style="top:75%; right:15%; animation-delay:1s;">🍽️</span>
+        <span class="float-icon" style="top:5%; left:50%; animation-delay:2.5s;">🌿</span>
+    </div>
+
+    <!-- Back to Home -->
+    <a href="index.html" class="auth-back-link">
+        <span>←</span> Back to Home
+    </a>
+
+    <!-- Auth Container -->
+    <div class="auth-container">
+        <div class="auth-card glass-card" id="authCard">
+            <!-- Logo -->
+            <div class="auth-logo">
+                <span class="logo-icon">🍽️</span>
+                <span class="logo-text">NSS <span class="accent">FoodRescue</span></span>
+            </div>
+
+            <!-- Tab Switcher -->
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="loginTab" onclick="switchTab('login')">Login</button>
+                <button class="auth-tab" id="registerTab" onclick="switchTab('register')">Register</button>
+                <div class="auth-tab-indicator" id="tabIndicator"></div>
+            </div>
+
+            <!-- Login Form -->
+            <div class="auth-form-wrapper" id="authFormWrapper">
+                <form class="auth-form" id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="auth-welcome">
+                        <h2>Welcome Back 👋</h2>
+                        <p>Login to continue saving food</p>
+                    </div>
+                    <div class="form-group auth-input-group">
+                        <div class="input-icon">📱</div>
+                        <input type="tel" id="loginPhone" placeholder="Phone Number" required>
+                        <div class="input-glow"></div>
+                    </div>
+                    <div class="form-group auth-input-group">
+                        <div class="input-icon">🔒</div>
+                        <input type="password" id="loginPassword" placeholder="Password" required>
+                        <div class="input-glow"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full btn-auth">
+                        <span class="btn-text">Login</span>
+                        <span class="btn-loader" style="display:none;"></span>
+                    </button>
+                    <p class="auth-switch">Don't have an account? <a href="#"
+                            onclick="switchTab('register'); return false;">Register here</a></p>
+                </form>
+
+                <!-- Register Form -->
+                <form class="auth-form" id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="auth-welcome">
+                        <h2>Join the Mission 🚀</h2>
+                        <p>Create your account and start saving food</p>
+                    </div>
+                    <div class="form-group auth-input-group">
+                        <div class="input-icon">👤</div>
+                        <input type="text" id="regName" placeholder="Full Name / Organization" required>
+                        <div class="input-glow"></div>
+                    </div>
+                    <div class="form-group auth-input-group">
+                        <div class="input-icon">📱</div>
+                        <input type="tel" id="regPhone" placeholder="Phone Number" required>
+                        <div class="input-glow"></div>
+                    </div>
+                    <div class="form-group auth-input-group">
+                        <div class="input-icon">🎭</div>
+                        <select id="regRole" required>
+                            <option value="">Select your role</option>
+                            <option value="donor">🏨 Donor (Hotel / Hostel / Restaurant)</option>
+                            <option value="receiver">🏠 Receiver (Ashram / Old Age Home / Orphanage)</option>
+                        </select>
+                        <div class="input-glow"></div>
+                    </div>
+                    <div class="form-group auth-input-group">
+                        <div class="input-icon">📍</div>
+                        <input type="text" id="regAddress" placeholder="Your Address" required>
+                        <div class="input-glow"></div>
+                    </div>
+                    <div class="form-group auth-input-group">
+                        <div class="input-icon">🔒</div>
+                        <input type="password" id="regPassword" placeholder="Create Password" required>
+                        <div class="input-glow"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full btn-auth">
+                        <span class="btn-text">Create Account</span>
+                        <span class="btn-loader" style="display:none;"></span>
+                    </button>
+                    <p class="auth-switch">Already have an account? <a href="#"
+                            onclick="switchTab('login'); return false;">Login here</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Overlay -->
+    <div class="auth-success-overlay" id="successOverlay">
+        <div class="success-content">
+            <div class="success-checkmark">
+                <div class="check-icon">
+                    <span class="icon-line line-tip"></span>
+                    <span class="icon-line line-long"></span>
+                    <div class="icon-circle"></div>
+                </div>
+            </div>
+            <h2 id="successMessage">Login Successful!</h2>
+            <p>Redirecting you...</p>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+    <script>
+        // Particle animation
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.width = particle.style.height = Math.random() * 6 + 2 + 'px';
+                particle.style.animationDuration = Math.random() * 8 + 4 + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particle.style.opacity = Math.random() * 0.5 + 0.1;
+                container.appendChild(particle);
+            }
+        }
+
+        // Tab switching with slide animation
+        function switchTab(tab) {
+            const wrapper = document.getElementById('authFormWrapper');
+            const loginTab = document.getElementById('loginTab');
+            const registerTab = document.getElementById('registerTab');
+            const indicator = document.getElementById('tabIndicator');
+            const card = document.getElementById('authCard');
+
+            if (tab === 'register') {
+                wrapper.style.transform = 'translateX(-50%)';
+                loginTab.classList.remove('active');
+                registerTab.classList.add('active');
+                indicator.style.left = '50%';
+            } else {
+                wrapper.style.transform = 'translateX(0)';
+                registerTab.classList.remove('active');
+                loginTab.classList.add('active');
+                indicator.style.left = '0';
+            }
+
+            // Add subtle pulse
+            card.style.animation = 'none';
+            card.offsetHeight;
+            card.style.animation = 'cardPulse 0.4s ease';
+        }
+
+        // Show success animation
+        function showSuccess(message) {
+            const overlay = document.getElementById('successOverlay');
+            document.getElementById('successMessage').textContent = message;
+            overlay.classList.add('active');
+        }
+
+        // Shake animation on error
+        function shakeCard() {
+            const card = document.getElementById('authCard');
+            card.classList.add('shake');
+            setTimeout(() => card.classList.remove('shake'), 600);
+        }
+
+        // Handle login
+        function handleLogin(e) {
+            e.preventDefault();
+            const phone = document.getElementById('loginPhone').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            const users = getUsers();
+            const user = users.find(u => u.phone === phone && u.password === password);
+
+            if (!user) {
+                showToast('Invalid phone or password!', 'error');
+                shakeCard();
+                return;
+            }
+
+            const sessionUser = { ...user };
+            delete sessionUser.password;
+            saveCurrentUser(sessionUser);
+
+            showSuccess('Login Successful! 🎉');
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 1800);
+        }
+
+        // Handle register
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const role = document.getElementById('regRole').value;
+            const address = document.getElementById('regAddress').value.trim();
+            const password = document.getElementById('regPassword').value;
+
+            if (!name || !phone || !role || !address || !password) {
+                showToast('Please fill in all fields.', 'error');
+                shakeCard();
+                return;
+            }
+
+            const users = getUsers();
+            if (users.find(u => u.phone === phone)) {
+                showToast('Phone already registered! Please login.', 'error');
+                shakeCard();
+                return;
+            }
+
+            const user = {
+                id: Date.now().toString(),
+                name, phone, role, address, password,
+                createdAt: new Date().toISOString()
+            };
+
+            users.push(user);
+            saveUsers(users);
+
+            const sessionUser = { ...user };
+            delete sessionUser.password;
+            saveCurrentUser(sessionUser);
+
+            showSuccess('Account Created! 🚀');
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 1800);
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            seedSampleData();
+            createParticles();
+
+            // Check hash for register tab
+            if (window.location.hash === '#register') {
+                switchTab('register');
+            }
+
+            // Redirect if already logged in
+            const user = getCurrentUser();
+            if (user) {
+                window.location.href = 'dashboard.html';
+            }
+        });
+    </script>
+</body>
+
+</html>

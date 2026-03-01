@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | NSS Food Rescue</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">🍽️</span>
+                <span class="logo-text">NSS <span class="accent">FoodRescue</span></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="donate.html">Donate Food</a></li>
+                <li><a href="listings.html">Available Food</a></li>
+                <li><a href="dashboard.html" class="active-link">Dashboard</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+            <div class="nav-actions" id="navActions">
+                <a href="login.html" class="btn btn-outline" id="loginBtn">Login</a>
+                <a href="login.html#register" class="btn btn-primary" id="registerBtn">Join Us</a>
+                <div class="user-badge" id="userBadge" style="display:none;">
+                    <span class="user-avatar" id="userAvatar">U</span>
+                    <span class="user-name" id="userName"></span>
+                    <button class="btn btn-sm btn-outline" onclick="logoutUser()">Logout</button>
+                </div>
+            </div>
+            <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <div class="container">
+            <span class="section-badge">Your Activity</span>
+            <h1 class="section-title">My <span class="gradient-text">Dashboard</span></h1>
+            <p class="section-desc" id="dashSubtitle">Track your donations and claims in one place.</p>
+        </div>
+    </section>
+
+    <!-- DASHBOARD CONTENT -->
+    <section class="section">
+        <div class="container">
+            <!-- Stats Row -->
+            <div class="dashboard-stats" id="dashStats">
+                <div class="dash-stat glass-card">
+                    <div class="dash-stat-icon">📦</div>
+                    <div class="dash-stat-number" id="dashDonated">0</div>
+                    <div class="dash-stat-label">My Donations</div>
+                </div>
+                <div class="dash-stat glass-card">
+                    <div class="dash-stat-icon">✅</div>
+                    <div class="dash-stat-number" id="dashClaimed">0</div>
+                    <div class="dash-stat-label">Claimed</div>
+                </div>
+                <div class="dash-stat glass-card">
+                    <div class="dash-stat-icon">🚚</div>
+                    <div class="dash-stat-number" id="dashDelivered">0</div>
+                    <div class="dash-stat-label">Delivered</div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="dash-quick-actions">
+                <a href="donate.html" class="btn btn-primary"><span>📦</span> Donate Food</a>
+                <a href="listings.html" class="btn btn-glass"><span>🔍</span> Browse Listings</a>
+            </div>
+
+            <!-- Activity Table -->
+            <div class="dashboard-table-wrapper glass-card">
+                <h3 class="dash-table-title" id="dashTableTitle">My Activity</h3>
+                <div class="dash-table-container">
+                    <table class="dash-table" id="dashTable">
+                        <thead>
+                            <tr>
+                                <th>Food</th>
+                                <th>Type</th>
+                                <th>Qty</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Details / Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="dashEmpty" style="display:none;">
+                    <div class="empty-icon">📋</div>
+                    <h3>No Activity Yet</h3>
+                    <p>Start by donating or claiming food!</p>
+                    <a href="donate.html" class="btn btn-primary">Donate Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 NSS Food Rescue Platform. Made with ❤️ by NSS Volunteers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="app.js"></script>
+    <script>
+        function renderDashboard() {
+            const user = getCurrentUser();
+            if (!user) return;
+
+            const donations = getDonations();
+            let myItems = [];
+
+            if (user.role === 'donor') {
+                myItems = donations.filter(d => d.donorId === user.id);
+                document.getElementById('dashTableTitle').textContent = 'My Donations';
+                document.getElementById('dashSubtitle').textContent = `Welcome, ${user.name}! Manage your food donations here.`;
+            } else {
+                myItems = donations.filter(d => d.claimedBy === user.id);
+                document.getElementById('dashTableTitle').textContent = 'My Claimed Food';
+                document.getElementById('dashSubtitle').textContent = `Welcome, ${user.name}! View your claimed food here.`;
+            }
+
+            // Stats
+            document.getElementById('dashDonated').textContent = donations.filter(d => d.donorId === user.id).length;
+            document.getElementById('dashClaimed').textContent = donations.filter(d => d.claimedBy === user.id).length;
+            document.getElementById('dashDelivered').textContent = myItems.filter(d => d.status === 'delivered').length;
+
+            // Table
+            const tbody = document.getElementById('dashTableBody');
+            const dashEmpty = document.getElementById('dashEmpty');
+            const table = document.getElementById('dashTable');
+
+            if (myItems.length === 0) {
+                tbody.innerHTML = '';
+                dashEmpty.style.display = '';
+                table.style.display = 'none';
+                return;
+            }
+
+            dashEmpty.style.display = 'none';
+            table.style.display = '';
+
+            tbody.innerHTML = myItems.map(d => {
+                const date = new Date(d.createdAt).toLocaleDateString('en-IN', { dateStyle: 'medium' });
+                let actionHtml = '';
+
+                if (user.role === 'donor' && d.status === 'claimed') {
+                    actionHtml = `
+                        <button class="btn btn-sm btn-primary" onclick="markDelivered('${d.id}')">Mark Delivered</button>
+                        <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">
+                            Claimed by: ${escapeHTML(d.claimedByName || '')} (${d.claimedByPhone || ''})
+                        </div>
+                    `;
+                } else if (user.role === 'donor' && d.status === 'available') {
+                    actionHtml = `<button class="btn btn-sm btn-danger" onclick="removeDonation('${d.id}')">Remove</button>`;
+                } else if (user.role === 'receiver' && d.status === 'claimed') {
+                    actionHtml = `
+                        <div style="font-size:0.8rem; color:var(--accent);">
+                            📞 ${d.donorPhone}<br><small>${escapeHTML(d.pickupAddress)}</small>
+                        </div>
+                    `;
+                } else if (d.status === 'delivered') {
+                    actionHtml = '<span style="color:var(--green-400);">✅ Completed</span>';
+                }
+
+                return `
+                    <tr>
+                        <td><strong>${escapeHTML(d.foodName)}</strong></td>
+                        <td>${d.foodType}</td>
+                        <td>${d.quantity}</td>
+                        <td><span class="status-badge ${d.status}">${d.status}</span></td>
+                        <td>${date}</td>
+                        <td>${actionHtml}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function markDelivered(id) {
+            const donations = getDonations();
+            const idx = donations.findIndex(d => d.id === id);
+            if (idx === -1) return;
+            donations[idx].status = 'delivered';
+            donations[idx].deliveredAt = new Date().toISOString();
+            saveDonations(donations);
+            renderDashboard();
+            showToast('Marked as delivered! 🙏', 'success');
+        }
+
+        function removeDonation(id) {
+            if (!confirm('Remove this donation?')) return;
+            saveDonations(getDonations().filter(d => d.id !== id));
+            renderDashboard();
+            showToast('Donation removed.', 'info');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            seedSampleData();
+            initNavbar();
+            const user = getCurrentUser();
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+            renderDashboard();
+        });
+    </script>
+</body>
+
+</html>
